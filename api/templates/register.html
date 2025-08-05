@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(to right, #f9f9f9, #e0ecff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .register-card {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background-color: #1877f2;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card-header h4 {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 20px;
+      overflow-y: auto;
+      max-height: 70vh; /* limits form height within viewport */
+    }
+
+    .form-label {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      font-size: 0.95rem;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .btn-success {
+      background-color: #42b72a;
+      border: none;
+    }
+
+    .btn-success:hover {
+      background-color: #36a420;
+    }
+
+    .card-footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      background-color: #f0f2f5;
+    }
+
+    .card-footer a {
+      text-decoration: none;
+      color: #1877f2;
+      font-weight: 500;
+    }
+
+    .card-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-height: 500px) {
+      .card-body {
+        max-height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="register-card">
+  <div class="card-header">
+    <h4>Create Your Account</h4>
+    <p class="mb-0" style="font-size: 0.9rem;">Join our student community</p>
+  </div>
+  <div class="card-body">
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="full_name" class="form-control" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <div class="input-group">
+          <span class="input-group-text">+91</span>
+          <input type="text" name="phone" class="form-control" placeholder="Enter your phone number" pattern="^\d{10}$|^\d{12}$" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Create a password" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="confirm_password" class="form-control" placeholder="Confirm your password" required>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-success btn-lg">Register</button>
+      </div>
+    </form>
+  </div>
+  <div class="card-footer">
+    Already have an account?
+    <a href="{% url 'login_page' %}">Login here</a>
+  </div>
+</div>
+
+</body>
+</html>
